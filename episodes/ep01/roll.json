@@ -1,0 +1,18 @@
+{
+  "_note": "샘플 굴림 데이터(손으로 작성, 시드 굴림 모듈은 아직 없음). roll.png는 아직 없음.",
+  "seed": 20261203,
+  "count": 2,
+  "dice": [
+    { "id": "A", "top": 5, "bottom": 2, "pos": [0.42, 0.55], "rotationDeg": 18, "size": 1.0, "tilt": "flat" },
+    { "id": "B", "top": 2, "bottom": 5, "pos": [0.61, 0.52], "rotationDeg": -35, "size": 1.0, "tilt": "leaning_on_A" }
+  ],
+  "relations": {
+    "touching": [["A", "B"]],
+    "overlapping": false,
+    "distance": 0.19,
+    "topSum": 7,
+    "sameTopNumber": false,
+    "centerDie": "A",
+    "edgeDie": "B"
+  }
+}

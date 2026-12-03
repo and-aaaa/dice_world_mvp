@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.log
+# third-party Remotion clone used for earlier PoCs (has its own git history); archived locally only
+animation-styles/

@@ -1,0 +1,85 @@
+{
+  "id": "ep01",
+  "fps": 30,
+  "durationInFrames": 300,
+  "logline": "비 오는 날 집 없는 주민들 위로 신이 주사위를 떨어뜨린다. 무서운 주사위의 눈 구멍이 문처럼 열리고, 구멍마다 주민이 머리를 내밀어 하늘에 손을 흔든다.",
+  "palette": "mono-ivory",
+  "shots": [
+    {
+      "n": 1, "from": 0, "to": 60,
+      "purpose": "비 오는 작은 세계, 하늘을 올려다보는 주민, 주사위 낙하(신의 개입)",
+      "camera": { "from": {"tx":0,"ty":-90,"scale":0.75,"tilt":-24,"yaw":-3}, "to": {"tx":0,"ty":-40,"scale":0.9,"tilt":-20,"yaw":0}, "ease": "inCubic", "holdFrames": 0 },
+      "beats": [
+        { "at": 0, "actor": "card:rain", "action": "비줄기 레이어 세로 스크롤 시작(계속)", "ease": "linear", "note": "회색 단계 줄무늬" },
+        { "at": 6, "actor": "doll:all", "action": "3명이 몸을 뒤로 젖혀 하늘을 올려다봄", "ease": "outCubic", "note": "예비동작" },
+        { "at": 10, "actor": "die:A", "action": "카메라 쪽 위에서 큰 크기로 진입해 작아지며 낙하(rot 18deg)", "ease": "inQuad", "note": "목표 pos(0.42,0.55)" },
+        { "at": 16, "actor": "die:B", "action": "A보다 늦게 낙하(rot -35deg)", "ease": "inQuad", "note": "목표 pos(0.61,0.52)" },
+        { "at": 10, "actor": "card:shadow", "action": "바닥 그림자가 점점 커짐", "ease": "inQuad", "note": "" },
+        { "at": 36, "actor": "doll:all", "action": "통통 튀며 뒤로 물러남", "ease": "outBack", "note": "" },
+        { "at": 54, "actor": "die:A", "action": "평평하게 쾅 착지", "ease": "outBounce", "note": "" },
+        { "at": 58, "actor": "die:B", "action": "A에 기대어 멈춤(기울기 유지)", "ease": "outCubic", "note": "" }
+      ],
+      "notes": "낙하 가속 후 착지 직전 정지감."
+    },
+    {
+      "n": 2, "from": 60, "to": 105,
+      "purpose": "충격과 도망, 주사위는 무서운 존재",
+      "camera": { "from": {"tx":0,"ty":-40,"scale":0.9,"tilt":-20,"yaw":0}, "to": {"tx":0,"ty":-60,"scale":0.85,"tilt":-22,"yaw":0}, "ease": "outCubic", "holdFrames": 0 },
+      "beats": [
+        { "at": 60, "actor": "card:ground", "action": "짧은 흔들림 4프레임", "ease": "outCubic", "note": "" },
+        { "at": 60, "actor": "card:leaf-umbrella", "action": "잎사귀 우산이 옆으로 쓰러짐", "ease": "outCubic", "note": "" },
+        { "at": 64, "actor": "doll:all", "action": "왼쪽 끝으로 도망(걷기+통통)", "ease": "linear", "note": "" },
+        { "at": 88, "actor": "die:B", "action": "두 번 까딱이다 정지", "ease": "outElastic", "note": "미확인" }
+      ],
+      "notes": "빠름 후 멈춤."
+    },
+    {
+      "n": 3, "from": 105, "to": 170,
+      "purpose": "정적, 비 맞는 쓸쓸함, 비가 안 닿는 마른 틈을 발견(복선)",
+      "camera": { "from": {"tx":0,"ty":-60,"scale":0.85,"tilt":-22,"yaw":0}, "to": {"tx":20,"ty":-20,"scale":1.25,"tilt":-18,"yaw":2}, "ease": "inOutSine", "holdFrames": 20 },
+      "beats": [
+        { "at": 105, "actor": "doll:all", "action": "비에 젖어 회색 단계로 어두워짐", "ease": "linear", "note": "홀드 20프레임" },
+        { "at": 110, "actor": "card:rain", "action": "B 밑 틈에는 비줄기가 닿지 않음", "ease": "linear", "note": "복선" },
+        { "at": 125, "actor": "doll:small", "action": "마른 틈으로 걸어가 올려다봄", "ease": "inOutCubic", "note": "" },
+        { "at": 150, "actor": "pip:A1", "action": "덮개가 미세하게 떨림", "ease": "outElastic", "note": "복선" },
+        { "at": 160, "actor": "doll:small", "action": "나머지 주민 쪽으로 몸 기울여 손짓", "ease": "outCubic", "note": "몸 기울이기로 대체" }
+      ],
+      "notes": "의도된 정적. 이후 느린 푸시인."
+    },
+    {
+      "n": 4, "from": 170, "to": 235,
+      "purpose": "반전. 눈 구멍이 문이 되어 열리고 머리가 쏙 나옴",
+      "camera": { "from": {"tx":20,"ty":-20,"scale":1.25,"tilt":-18,"yaw":2}, "to": {"tx":0,"ty":-30,"scale":1.5,"tilt":-14,"yaw":2}, "ease": "inOutCubic", "holdFrames": 0 },
+      "beats": [
+        { "at": 170, "actor": "doll:all", "action": "B 비탈을 올라 A 위로 이동", "ease": "inOutCubic", "note": "" },
+        { "at": 190, "actor": "pip:A1", "action": "덮개 경첩처럼 열림, 안쪽 흰 빛", "ease": "outBack", "note": "신규: 플랩" },
+        { "at": 198, "actor": "pip:A2", "action": "덮개 열림", "ease": "outBack", "note": "" },
+        { "at": 206, "actor": "pip:A3", "action": "덮개 열림", "ease": "outBack", "note": "" },
+        { "at": 212, "actor": "doll:all", "action": "구멍에 쏙 들어갔다 머리만 올라옴(반전 프레임)", "ease": "outBack", "note": "신규: 마스크" },
+        { "at": 230, "actor": "doll:all", "action": "3개 구멍 모두 머리 노출, 짧은 정지", "ease": "linear", "note": "" }
+      ],
+      "notes": "점점 가속 후 머리가 나오는 순간 정지."
+    },
+    {
+      "n": 5, "from": 235, "to": 300,
+      "purpose": "안도와 여운. 하늘(신)을 향해 손 흔듦, 빈 방이 남음",
+      "camera": { "from": {"tx":0,"ty":-30,"scale":1.5,"tilt":-14,"yaw":2}, "to": {"tx":0,"ty":-110,"scale":0.78,"tilt":-24,"yaw":0}, "ease": "outCubic", "holdFrames": 30 },
+      "beats": [
+        { "at": 235, "actor": "card:rain", "action": "비줄기 사라짐", "ease": "linear", "note": "" },
+        { "at": 240, "actor": "card:cloud", "action": "구름 카드가 위로 치워져 아이보리 하늘", "ease": "inOutCubic", "note": "" },
+        { "at": 250, "actor": "doll:all", "action": "카메라(위)를 보며 몸을 좌우로 흔듦(손 흔들기 대체)", "ease": "inOutSine", "note": "" },
+        { "at": 270, "actor": "pip:empty", "action": "열린 빈 눈 4개가 흰 빛으로 남음, 완전 정지", "ease": "linear", "note": "홀드 30프레임" }
+      ],
+      "notes": "마지막 정적에서 질문이 남는다."
+    }
+  ],
+  "newPrimitivesNeeded": [
+    "다중 캐릭터(주민 3명, 크기 차이)",
+    "구멍 덮개 경첩 열림(die-cut 플랩)",
+    "구멍 안에서 머리만 나오는 마스크/클립 연출",
+    "비 레이어(스크롤 줄무늬)와 젖음 색 변화",
+    "주사위 낙하, 그림자 확대, 기댐 착지와 까딱임",
+    "구름 카드 걷힘",
+    "표정과 예비동작(대체: 몸 젖히기, 기울이기)"
+  ]
+}

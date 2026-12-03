@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Paper World</title>
+<style>
+  html,body{margin:0;height:100%;background:#e9e3d2;overflow:hidden;font-family:system-ui,"Malgun Gothic",sans-serif}
+  canvas{display:block}
+  #roll{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:14px 30px;font-size:18px;letter-spacing:.04em;
+    background:#fcfaf3;color:#16161a;border:3px solid #16161a;border-radius:6px;box-shadow:5px 6px 0 #16161a55;cursor:pointer}
+  #roll:disabled{opacity:.45;cursor:default}
+  #cap{position:fixed;left:18px;top:14px;font-size:13px;color:#6d6757;line-height:1.5;white-space:pre-line;pointer-events:none}
+</style></head>
+<body><button id="roll">주사위 굴리기</button><div id="cap"></div>
+<script type="module" src="/src/main.js"></script></body></html>

@@ -1,0 +1,104 @@
+{
+  "id": "ep01",
+  "fps": 30,
+  "durationInFrames": 300,
+  "logline": "기대어 선 주사위를 비탈 삼아 큰 주사위 위에 오른 종이 인형이, 비탈이 쓰러져 고립되고 점 구멍에 빠져 주사위 속에서 구멍마다 머리를 내밀며 출구를 찾다가 주사위의 한 면이 문처럼 열린다는 걸 알고 탈출한다.",
+  "palette": "mono-ivory",
+  "shots": [
+    {
+      "n": 1, "from": 0, "to": 45,
+      "purpose": "크기 대비와 호기심. 기댄 주사위가 비탈임을 읽게 한다",
+      "camera": { "from": {"tx":0,"ty":-110,"scale":0.68,"tilt":-24,"yaw":-4}, "to": {"tx":-30,"ty":-120,"scale":0.8,"tilt":-21,"yaw":-5}, "ease": "inOutCubic", "holdFrames": 0 },
+      "beats": [
+        { "at": 0, "actor": "doll", "action": "walkIn from left, hop steps", "ease": "linear", "note": "통통 걷기" },
+        { "at": 32, "actor": "doll", "action": "stop in front of die A, head tilts back (look up)", "ease": "outCubic", "note": "올려다보며 정지" },
+        { "at": 38, "actor": "doll", "action": "lean body toward die B ramp, nod once", "ease": "outBack", "note": "비탈 발견, 결의" }
+      ],
+      "notes": "A 위 5개 점, B는 A에 기대어 비탈을 이룸. f35~45 정지."
+    },
+    {
+      "n": 2, "from": 45, "to": 95,
+      "purpose": "결의와 불안. 비탈이 위태롭다는 복선",
+      "camera": { "from": {"tx":-30,"ty":-120,"scale":0.8,"tilt":-21,"yaw":-5}, "to": {"tx":-90,"ty":-150,"scale":1.1,"tilt":-14,"yaw":-8}, "ease": "inOutCubic", "holdFrames": 0 },
+      "beats": [
+        { "at": 45, "actor": "doll", "action": "hop up the incline of die B along its lean angle", "ease": "inOutQuad", "note": "경사 방향 이동 (신규)" },
+        { "at": 70, "actor": "die:B", "action": "slips 1-2px along contact edge, shiver", "ease": "outBack", "note": "위태로움 복선" },
+        { "at": 72, "actor": "doll", "action": "freeze 5 frames then continue, slower", "ease": "outCubic", "note": "멈칫" }
+      ],
+      "notes": "오를수록 느려져 긴장 형성."
+    },
+    {
+      "n": 3, "from": 95, "to": 135,
+      "purpose": "우쭐함 후 충격(반전 1). 착지 힘으로 비탈이 쓰러진다",
+      "camera": { "from": {"tx":-90,"ty":-150,"scale":1.1,"tilt":-14,"yaw":-8}, "to": {"tx":-60,"ty":-160,"scale":1.2,"tilt":-13,"yaw":-7}, "ease": "outBack", "holdFrames": 0 },
+      "beats": [
+        { "at": 100, "actor": "doll", "action": "reach top of A, crouch anticipation 4f then proud jump", "ease": "outBack", "note": "예비동작 -> 점프 -> 착지 반동" },
+        { "at": 108, "actor": "die:B", "action": "pushed by landing foot, slides back and tips flat onto floor (pivot on contact edge)", "ease": "inQuad", "note": "빠른 가속, 반전 1", "to": 116 },
+        { "at": 110, "actor": "card:shadow", "action": "B shadow spreads wide on floor as it lands", "ease": "outCubic", "note": "접촉 그림자 확장" },
+        { "at": 118, "actor": "doll", "action": "turn and look down, freeze", "ease": "outCubic", "note": "굳음 (표정: 놀람)" },
+        { "at": 125, "actor": "doll", "action": "step backwards toward center of A top", "ease": "linear", "note": "뒷걸음질" }
+      ],
+      "notes": "우쭐(느림) -> 쓰러짐(급가속) -> 굳음(정지)."
+    },
+    {
+      "n": 4, "from": 135, "to": 165,
+      "purpose": "아찔함, 이어서 의도적인 정적",
+      "camera": { "from": {"tx":-60,"ty":-160,"scale":1.2,"tilt":-13,"yaw":-7}, "to": {"tx":0,"ty":-190,"scale":1.0,"tilt":-9,"yaw":0}, "ease": "outCubic", "holdFrames": 15 },
+      "beats": [
+        { "at": 138, "actor": "pip:center", "action": "die-cut hole rim (torn fibres) bends downward under the doll's foot", "ease": "outCubic", "note": "구멍 5개 중 중앙" },
+        { "at": 140, "actor": "doll", "action": "drops into hole, shrinks and is occluded by hole clip", "ease": "inQuad", "note": "빠짐 (신규: 구멍 가림)", "to": 146 },
+        { "at": 146, "actor": "die:A", "action": "hold empty top with five dark holes", "ease": "linear", "note": "0.6초 정적" }
+      ],
+      "notes": "영상에서 가장 긴 정지. 카메라도 거의 움직이지 않음."
+    },
+    {
+      "n": 5, "from": 165, "to": 235,
+      "purpose": "두더지 게임: 공황이 코미디로 가속",
+      "camera": { "from": {"tx":0,"ty":-190,"scale":1.0,"tilt":-9,"yaw":0}, "to": {"tx":10,"ty":-175,"scale":1.15,"tilt":-10,"yaw":1}, "ease": "inOutCubic", "holdFrames": 0 },
+      "beats": [
+        { "at": 168, "actor": "pip:1", "action": "doll head pops up from top-left hole, looks around, ducks", "ease": "outBack", "note": "머리, 구멍 가림 필요" },
+        { "at": 182, "actor": "pip:2", "action": "head pops up from top-right hole, ducks", "ease": "outBack", "note": "간격 14" },
+        { "at": 193, "actor": "pip:3", "action": "head pops up from bottom-right hole, ducks", "ease": "outBack", "note": "간격 11" },
+        { "at": 202, "actor": "pip:4", "action": "head pops up from bottom-left hole, ducks", "ease": "outBack", "note": "간격 9" },
+        { "at": 212, "actor": "pip:center", "action": "head pops up from center hole twice, grimace, sinks", "ease": "outBack", "note": "f212, f219. 표정 일그러짐(신규)" },
+        { "at": 225, "actor": "die:A", "action": "front face bulges out and sinks repeatedly (thumping from inside)", "ease": "outBack", "note": "쿵쿵 흔들림, 복선: 앞면이 움직임" }
+      ],
+      "notes": "구멍 위치는 A의 점 배치(관찰)를 그대로 따른다. 간격 14->11->9로 가속 후 급정지."
+    },
+    {
+      "n": 6, "from": 235, "to": 265,
+      "purpose": "반전 2: 벽이 문이었다. 해방",
+      "camera": { "from": {"tx":10,"ty":-175,"scale":1.15,"tilt":-10,"yaw":1}, "to": {"tx":-40,"ty":-130,"scale":0.9,"tilt":-17,"yaw":-4}, "ease": "outBack", "holdFrames": 0 },
+      "beats": [
+        { "at": 236, "actor": "die:A", "action": "front face hinges at bottom edge, folds forward flat onto floor (overshoot then settle)", "ease": "outBack", "note": "접힘, 반전 2", "to": 244 },
+        { "at": 244, "actor": "doll", "action": "tumbles out of the opening and slides down the opened face", "ease": "inOutQuad", "note": "미끄러짐 (신규)", "to": 262 },
+        { "at": 262, "actor": "card:shadow", "action": "long soft shadow of opened face on floor", "ease": "outCubic", "note": "철퍼덕 착지 시점" }
+      ],
+      "notes": "앞면 열림은 6~8프레임, 미끄러짐은 길게."
+    },
+    {
+      "n": 7, "from": 265, "to": 300,
+      "purpose": "안도와 귀여운 마무리, 처음 비탈과의 대구",
+      "camera": { "from": {"tx":-40,"ty":-130,"scale":0.9,"tilt":-17,"yaw":-4}, "to": {"tx":20,"ty":-140,"scale":0.95,"tilt":-18,"yaw":-3}, "ease": "inOutCubic", "holdFrames": 5 },
+      "beats": [
+        { "at": 268, "actor": "doll", "action": "sits down heavily on fallen die B, body heaves twice", "ease": "outBack", "note": "앉기 자세 (신규)" },
+        { "at": 278, "actor": "doll", "action": "turns head to open A and five holes, small shiver", "ease": "outCubic", "note": "표정: 안도 -> 헛웃음" },
+        { "at": 286, "actor": "doll", "action": "stands and hops once happily", "ease": "outBack", "note": "마무리 점프" },
+        { "at": 295, "actor": "doll", "action": "hold still", "ease": "linear", "note": "마지막 5프레임 정지" }
+      ],
+      "notes": "열린 앞면과 쓰러진 B가 낮은 경사를 이룬다."
+    }
+  ],
+  "newPrimitivesNeeded": [
+    "구멍 속에서 올라오는 머리(구멍 영역 clip/mask로 가림) - 핵심 위험",
+    "큐브 윗면 구멍 5개 + 구멍 테두리가 머리에 밀려 불룩해지는 효과",
+    "인형이 구멍 속으로 빠지며 가려지는 연출",
+    "큐브 B가 기댄 상태에서 미끄러져 눕는 회전과 접촉 그림자 변화",
+    "인형이 경사면을 오르는 이동과 앉는 자세",
+    "인형 표정 변화(호기심/우쭐/놀람/공황/안도)",
+    "인형 예비동작/반동(웅크림, 점프, 착지)",
+    "큐브 앞면이 바닥 힌지로 열려 눕는 면과 속 빈 안쪽 렌더링",
+    "큐브가 안에서 쿵쿵 흔들리는 효과",
+    "열린 면 위 미끄러짐"
+  ]
+}
