@@ -1,13 +1,64 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Living Paper World</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DICE World — Living Paper World</title>
+<!-- Layout and styles adapted from the Codex DICE World world.css (exhibit-card framing). -->
 <style>
-  html,body{margin:0;height:100%;background:#e9e3d2;overflow:hidden;font-family:system-ui,"Malgun Gothic",sans-serif}
-  canvas{display:block}
-  #roll{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:14px 30px;font-size:18px;letter-spacing:.04em;
-    background:#fcfaf3;color:#16161a;border:3px solid #16161a;border-radius:6px;box-shadow:5px 6px 0 #16161a55;cursor:pointer}
-  #roll:disabled{opacity:.45;cursor:default}
-  #cap{position:fixed;left:18px;top:14px;font-size:13px;color:#6d6757;line-height:1.5;white-space:pre-line;pointer-events:none}
-</style></head>
-<body><button id="roll">주사위 굴리기</button><div id="cap"></div>
-<script type="module" src="/src/main.js"></script></body></html>
+  :root { color-scheme:light; font-family:system-ui,"Malgun Gothic",sans-serif; color:#252628; background:#f9f9f6 }
+  * { box-sizing:border-box }
+  body { margin:0 }
+  main { width:min(1280px,calc(100% - 80px)); margin:auto; padding:0 0 28px }
+  .mast { display:flex; align-items:center; min-height:68px; border-bottom:1px solid #dfdfda }
+  .wordmark { display:flex; align-items:center; gap:9px; font-size:13px; font-weight:780; letter-spacing:.15em }
+  .mark { display:grid; place-items:center; width:26px; height:26px; border:1px solid #9a9b97; border-radius:6px; font-size:11px }
+  .heading { display:flex; justify-content:space-between; align-items:end; gap:16px; padding:23px 0 19px }
+  .edition { font-size:10px; font-weight:740; letter-spacing:.23em; color:#62665e; margin:0 0 5px }
+  h1 { font-size:clamp(34px,4vw,57px); font-weight:650; letter-spacing:-.075em; line-height:1.05; margin:0 }
+  .intro { font-size:13px; color:#525650; line-height:1.7; margin:0 0 1px; text-align:right }
+  .exhibit { position:relative; height:clamp(477px,70vh,720px); border:1px solid #d2d4d1; border-radius:9px; overflow:hidden; background:#d7dad9; isolation:isolate }
+  #viewport, canvas { width:100%; height:100%; display:block }
+  .scene-label { position:absolute; top:19px; left:20px; display:flex; align-items:center; gap:7px; color:#424941; font-size:11px; pointer-events:none }
+  .scene-label span { width:6px; height:6px; border-radius:50%; background:#4c654c }
+  .controls { position:absolute; bottom:15px; left:17px; right:17px; display:flex; align-items:end; justify-content:space-between; gap:12px; pointer-events:none }
+  #cap { margin:0; padding:8px 11px; border-radius:5px; background:#f9f9f3e8; color:#343831; font-size:12px; line-height:1.45; white-space:pre-line }
+  button { display:flex; flex:0 0 auto; align-items:center; gap:8px; border:0; border-radius:6px; padding:12px 15px; background:#252a27; color:#fff; font:650 13px system-ui,"Malgun Gothic",sans-serif; cursor:pointer; pointer-events:auto }
+  button:hover:not(:disabled) { background:#434b44 }
+  button:disabled { opacity:.65; cursor:default }
+  button svg { width:20px; height:20px; fill:currentColor }
+  :focus-visible { outline:2px solid #525b4f; outline-offset:3px }
+  @media(max-width:620px) {
+    main { width:calc(100% - 28px); padding-bottom:14px }
+    .mast { min-height:54px }
+    .heading { align-items:start; flex-direction:column; gap:9px; padding:17px 0 12px }
+    .intro { text-align:left; font-size:12px }
+    .intro br { display:none }
+    .exhibit { height:clamp(340px,54vh,500px) }
+    .controls { bottom:10px; left:9px; right:9px; gap:6px }
+    #cap { font-size:11px; padding:7px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="mast"><div class="wordmark"><span class="mark" aria-hidden="true">◆</span> DICE WORLD</div></header>
+  <section class="heading">
+    <div><p class="edition">LIVING PAPER WORLD</p><h1>종이 마을</h1></div>
+    <p class="intro">작은 종이 마을에 주민들이 살고 있습니다.<br> 주사위를 떨어뜨려 보세요.</p>
+  </section>
+  <section class="exhibit" aria-label="실시간 종이 디오라마">
+    <div id="viewport" role="img" aria-label="위에서 비스듬히 내려다본 종이 마을"></div>
+    <div class="scene-label"><span></span> 실시간</div>
+    <div class="controls">
+      <p id="cap" role="status">마을의 평온한 하루</p>
+      <button id="roll" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="16" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>
+        주사위 굴리기
+      </button>
+    </div>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

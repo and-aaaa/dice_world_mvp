@@ -1,0 +1,11 @@
+{
+  "name": "3d-visual-design-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

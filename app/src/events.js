@@ -32,7 +32,7 @@ export const EVENTS = [
       { at: 4.2, do: "wobble", amp: 0.12 },
       { at: 4.6, do: "walkTo", who: "near", target: "die.base", speed: 1.2 },
       { at: 5.8, do: "wave", who: "near", dur: 2 },
-      { at: 6.2, do: "spawn", kind: "sapling", at: "die.side" },
+      { at: 6.2, do: "spawn", kind: "sapling", place: "die.side" },
       { at: 6.4, do: "emote", who: "all", mood: "happy", dur: 3 },
       { at: 9.0, do: "end" },
     ],
@@ -61,7 +61,7 @@ export const EVENTS = [
     build: () => [
       { at: 0.0, do: "camera", focus: "die", zoom: 1.2 },
       { at: 0.2, do: "walkTo", who: "all", target: "die.shadow", speed: 1.8 },
-      { at: 2.8, do: "spawn", kind: "blanket", at: "die.shadow" },
+      { at: 2.8, do: "spawn", kind: "blanket", place: "die.shadow" },
       { at: 3.4, do: "sit", who: "all", on: 1 },
       { at: 3.6, do: "emote", who: "all", mood: "happy", dur: 3 },
       { at: 7.0, do: "sit", who: "all", on: 0 },
